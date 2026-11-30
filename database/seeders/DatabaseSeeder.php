@@ -110,7 +110,10 @@ class DatabaseSeeder extends Seeder
             );
             Calculation::create([
                 'user_id' => $pruebasUser->id,
+                'source' => 'manual',
                 'module' => 'pronosticos',
+                'title' => 'Pronósticos · Demanda demo',
+                'notes' => 'Serie de ejemplo con suavizado exponencial.',
                 'input_data' => $inputPronosticos,
                 'result_data' => $resultPronosticos
             ]);
@@ -133,7 +136,10 @@ class DatabaseSeeder extends Seeder
         );
         Calculation::create([
             'user_id' => $pruebasUser->id,
+            'source' => 'manual',
             'module' => 'indicadores',
+            'title' => 'Indicadores · Tres productos',
+            'notes' => 'Rentabilidad calculada sobre ingresos y costos de ejemplo.',
             'input_data' => $inputIndicadores,
             'result_data' => $resultIndicadores
         ]);
@@ -151,7 +157,10 @@ class DatabaseSeeder extends Seeder
         );
         Calculation::create([
             'user_id' => $pruebasUser->id,
+            'source' => 'manual',
             'module' => 'pareto',
+            'title' => 'Pareto · Catálogo demo',
+            'notes' => 'Clasificación 80/20 de cuatro productos.',
             'input_data' => $inputPareto,
             'result_data' => $resultPareto
         ]);
@@ -196,7 +205,10 @@ class DatabaseSeeder extends Seeder
             );
             Calculation::create([
                 'user_id' => $pruebasUser->id,
+                'source' => 'manual',
                 'module' => 'pap',
+                'title' => 'PAP · Alternativa ' . $alt,
+                'notes' => 'Simulación de plan agregado con horizonte de seis meses.',
                 'input_data' => $inputPap,
                 'result_data' => $resultPap
             ]);

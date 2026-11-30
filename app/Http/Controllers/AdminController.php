@@ -2,25 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Calculation;
 use App\Models\User;
+use App\Services\CalculationFilterService;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
+    public function __construct(
+        private readonly CalculationFilterService $filters,
+    ) {
+    }
+
     public function users()
     {
         $users = User::paginate(10);
         return view('admin.users', compact('users'));
     }
 
-    public function userHistory(User $user)
+    public function userHistory(Request $request, User $user)
     {
-        $calculations = Calculation::where('user_id', $user->id)
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
+        [$calculations, $filters] = $this->filters->paginate($request, null, $user->id, 15);
 
-        return view('history', compact('calculations', 'user'));
+        return view('history', compact('calculations', 'filters', 'user'));
     }
 
     public function updatePassword(Request $request)

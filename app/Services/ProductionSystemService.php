@@ -419,6 +419,7 @@ class ProductionSystemService
         $totals['Costo Total General'] = array_sum($totals);
 
         return [
+            'alternative' => $alternative,
             'months' => $months,
             'demand' => $demands,
             'days' => $days,

@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
+@include('partials.alerts')
+
 @php
     $papAlternatives = [
         1 => 'Inventario cero',
@@ -280,5 +282,13 @@
             </div>
         </section>
     @endif
+</div>
+
+<div class="mt-6 space-y-6">
+    @include('partials.save-calculation', ['form' => $form, 'result' => $result ?? null])
+    @include('partials.suggestions', ['suggestions' => $suggestions ?? []])
+    <a href="{{ route('compare', ['module' => 'pap']) }}" class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+        Comparar alternativas guardadas &rarr;
+    </a>
 </div>
 @endsection

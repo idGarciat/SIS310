@@ -30,11 +30,16 @@
         @endif
     </div>
 
+    @include('partials.calculation-filters')
+
+    @include('partials.compare-selector', ['id' => 'history'])
+
     <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 shadow-sm backdrop-blur-sm">
         <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm">
             <thead class="bg-slate-50/50 dark:bg-slate-950/60 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <tr>
                     <th class="px-6 py-4">Módulo</th>
+                    <th class="px-6 py-4">Cálculo</th>
                     <th class="px-6 py-4">Fecha</th>
                     <th class="px-6 py-4">Resumen de entrada</th>
                     <th class="px-6 py-4 text-right">Acciones</th>
@@ -52,6 +57,16 @@
                             }} uppercase">
                                 {{ $calc->module }}
                             </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            @if(($calc->source ?? 'auto') === 'manual' && $calc->title)
+                                <p class="max-w-[220px] truncate text-xs font-semibold text-slate-900 dark:text-white">{{ $calc->title }}</p>
+                                @if($calc->notes)
+                                    <p class="mt-0.5 max-w-[220px] truncate text-[10px] text-slate-400">{{ $calc->notes }}</p>
+                                @endif
+                            @else
+                                <span class="text-xs text-slate-400">—</span>
+                            @endif
                         </td>
                         <td class="px-6 py-4 text-slate-500 dark:text-slate-400 whitespace-nowrap">
                             {{ $calc->created_at->format('d/m/Y H:i') }}
@@ -75,6 +90,18 @@
                                     </svg>
                                     Cargar datos
                                 </a>
+                                @if(($calc->source ?? 'auto') === 'manual')
+                                    @include('partials.edit-calculation', ['calc' => $calc])
+                                @endif
+                                @if(($calc->source ?? 'auto') === 'auto')
+                                    <form action="{{ route('calculations.save', $calc) }}" method="POST">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-400 dark:hover:bg-emerald-500/20 transition-all" title="Mover a cálculos guardados">
+                                            Guardar
+                                        </button>
+                                    </form>
+                                @endif
                                 <form action="{{ route('calculations.destroy', $calc) }}" method="POST" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este registro?')">
                                     @csrf
                                     @method('DELETE')
@@ -90,7 +117,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4" class="px-6 py-12 text-center text-slate-500 dark:text-slate-400">
+                        <td colspan="5" class="px-6 py-12 text-center text-slate-500 dark:text-slate-400">
                             No se han encontrado cálculos registrados en tu historial.
                         </td>
                     </tr>

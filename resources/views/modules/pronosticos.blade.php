@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
+@include('partials.alerts')
+
 <div class="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
     <!-- Formulario de Configuración -->
     <section class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 p-6 shadow-sm dark:shadow-md dark:shadow-black/20 backdrop-blur-sm">
@@ -217,5 +219,13 @@
             </div>
         @endif
     </section>
+</div>
+
+<div class="mt-6 space-y-6">
+    @include('partials.save-calculation', ['form' => $form, 'result' => $result ?? null])
+    @include('partials.suggestions', ['suggestions' => $suggestions ?? []])
+    <a href="{{ route('compare', ['module' => 'pronosticos']) }}" class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+        Comparar métodos guardados &rarr;
+    </a>
 </div>
 @endsection

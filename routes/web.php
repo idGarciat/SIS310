@@ -23,6 +23,11 @@ Route::middleware('auth')->group(function () {
 	Route::match(['get', 'post'], '/pareto', [SystemController::class, 'pareto'])->name('pareto');
 	Route::match(['get', 'post'], '/pap', [SystemController::class, 'pap'])->name('pap');
 	Route::get('/historial', [SystemController::class, 'historial'])->name('historial');
+	Route::get('/guardados', [SystemController::class, 'saved'])->name('saved');
+	Route::get('/comparar', [SystemController::class, 'compare'])->name('compare');
+	Route::post('/calculations', [SystemController::class, 'storeCalculation'])->name('calculations.store');
+	Route::patch('/calculations/{calculation}', [SystemController::class, 'updateCalculation'])->name('calculations.update');
+	Route::patch('/historial/{calculation}/guardar', [SystemController::class, 'saveFromHistory'])->name('calculations.save');
 	Route::delete('/historial/{calculation}', [SystemController::class, 'destroyCalculation'])->name('calculations.destroy');
 
     // Admin routes

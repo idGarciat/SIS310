@@ -8,7 +8,10 @@ class Calculation extends Model
 {
     protected $fillable = [
         'user_id',
+        'source',
         'module',
+        'title',
+        'notes',
         'input_data',
         'result_data'
     ];
